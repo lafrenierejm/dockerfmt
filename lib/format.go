@@ -70,7 +70,6 @@ func FormatNode(ast *ExtendedNode, c *Config) (string, bool) {
 }
 
 func (df *ParseState) processNode(ast *ExtendedNode) {
-
 	// We don't want to process nodes that don't have a start or end line.
 	if ast.Node.StartLine == 0 || ast.Node.EndLine == 0 {
 		return
@@ -357,6 +356,7 @@ func formatShell(content string, hereDoc bool, c *Config) string {
 	}
 	return content
 }
+
 func formatRun(n *ExtendedNode, c *Config) string {
 	// Get the original RUN command text
 	hereDoc := false
@@ -421,6 +421,7 @@ func GetHeredoc(n *ExtendedNode) (string, bool) {
 	content := strings.Join(args, " ") + "\n" + n.Node.Heredocs[0].Content + n.Node.Heredocs[0].Name + "\n"
 	return content, true
 }
+
 func formatBasic(n *ExtendedNode, c *Config) string {
 	// Uppercases the command, and indent the following lines
 	originalTrimmed := strings.TrimLeft(n.OriginalMultiline, " \t")
@@ -478,6 +479,7 @@ func getCmd(n *ExtendedNode, shouldSplitNode bool) []string {
 func formatEntrypoint(n *ExtendedNode, c *Config) string {
 	return formatCmd(n, c)
 }
+
 func formatCmd(n *ExtendedNode, c *Config) string {
 	// Determine JSON form from parser attributes
 	isJSON, ok := n.Node.Attributes["json"]
@@ -542,7 +544,6 @@ func formatSpaceSeparated(n *ExtendedNode, c *Config) string {
 }
 
 func formatMaintainer(n *ExtendedNode, c *Config) string {
-
 	// Get text between quotes
 	maintainer := strings.Trim(n.Next.Node.Value, "\"")
 	return "LABEL org.opencontainers.image.authors=\"" + maintainer + "\"\n"
@@ -658,7 +659,6 @@ func formatBash(s string, c *Config) string {
 //
 */
 func printAST(n *ExtendedNode, indent int) {
-
 	fmt.Printf("\n%sNode: %s\n", strings.Repeat("\t", indent), n.Node.Value)
 	fmt.Printf("%sOriginal: %s\n", strings.Repeat("\t", indent), n.Node.Original)
 	fmt.Printf("%sOriginalMultiline\n%s=====\n%s%s======\n", strings.Repeat("\t", indent), strings.Repeat("\t", indent), n.OriginalMultiline, strings.Repeat("\t", indent))
@@ -680,5 +680,4 @@ func printAST(n *ExtendedNode, indent int) {
 		fmt.Printf("\n%s!!!! Next\n%s==========\n", strings.Repeat("\t", indent), strings.Repeat("\t", indent))
 		printAST(n.Next, indent+1)
 	}
-
 }
