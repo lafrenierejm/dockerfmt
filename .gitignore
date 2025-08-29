@@ -1,1 +1,5 @@
 dockerfmt
+
+# Nix
+/.pre-commit-config.yaml
+/result
